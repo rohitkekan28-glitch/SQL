@@ -525,3 +525,15 @@ SELECT
     ) AS NextLoanAmount
 FROM Loans;
 
+describe accounts;
+select *from accounts;
+desc transactions;
+
+select a.accountid, a.accounttype, a.balance, t.transactionid, t.transactiontype, t.amount from accounts a inner join transactions t on a.accountid = t.accountid;
+
+select a.accountid, a.accounttype, a.balance, t.transactionid, t.transactiontype, t.amount from accounts a left join transactions t on a.accountid = t.accountid;
+
+select a.accountid, a.accounttype, a.balance, t.transactionid, t.transactiontype, t.amount from accounts a inner join transactions t on a.accountid = t.accountid where t.transactiontype = 'Deposit';
+
+select a.accountid, a.accounttype, a.balance, t.transactionid, t.transactiontype, t.amount from accounts a inner join transactions t on a.accountid = t.accountid where t.transactiontype = 'Deposit' order by balance desc;
+
