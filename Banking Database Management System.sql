@@ -68,7 +68,6 @@ ADD PRIMARY KEY (CustomerID);
 
 ALTER TABLE Accounts
 ADD CustomerID INT;
-
 ALTER TABLE Accounts
 ADD CONSTRAINT FK_Accounts_Customers
 FOREIGN KEY (CustomerID)
@@ -100,11 +99,14 @@ ADD CONSTRAINT PK_Loans
 PRIMARY KEY (LoanID);
 
 -- Add Required Columns
+
+
 ALTER TABLE Transactions
 ADD AccountID INT;
 
 ALTER TABLE Loans
 ADD CustomerID INT;
+
 
 ALTER TABLE Transactions
 ADD CONSTRAINT FK_Transactions_Accounts
@@ -337,6 +339,8 @@ FROM Transactions
 WHERE TransactionType IN ('Deposit','Withdrawal')
 ORDER BY TransactionDate DESC;
 
+select * from Loans;
+-------#6
 SELECT *
 FROM Customers;
 
@@ -456,3 +460,68 @@ SELECT
 FROM Accounts
 GROUP BY AccountType
 HAVING SUM(Balance) > 25000;
+-----## lab 7
+Select
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    RANK() OVER(
+        ORDER BY LoanAmount DESC
+    ) AS LoanRank
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    DENSE_RANK() OVER(
+        ORDER BY LoanAmount DESC
+    ) AS DenseRank
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    ROW_NUMBER() OVER(
+        ORDER BY LoanAmount DESC
+    ) AS RowNumber
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    ROW_NUMBER() OVER(
+        PARTITION BY CustomerID
+        ORDER BY LoanAmount DESC
+    ) AS RowNum
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    SUM(LoanAmount) OVER(
+        ORDER BY LoanAmount DESC
+    ) AS RunningTotal
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    LAG(LoanAmount) OVER(
+        ORDER BY LoanAmount DESC
+    ) AS PreviousLoanAmount
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    LEAD(LoanAmount) OVER(
+        ORDER BY LoanAmount DESC
+    ) AS NextLoanAmount
+FROM Loans;
+
