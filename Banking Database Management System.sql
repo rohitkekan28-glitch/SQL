@@ -537,3 +537,60 @@ select a.accountid, a.accounttype, a.balance, t.transactionid, t.transactiontype
 
 select a.accountid, a.accounttype, a.balance, t.transactionid, t.transactiontype, t.amount from accounts a inner join transactions t on a.accountid = t.accountid where t.transactiontype = 'Deposit' order by balance desc;
 
+
+
+select coalesce (upper(e.emp_name),'NA') as employee_name, coalesce (lower(d.dept_name),'NA') 
+as department_name from employees e left join departments d on d.deptid =d.dept_id 
+union all select coalesce(upper(e.emp_name),'NA'), coalesce(lower(d.dept_name),'NA') 
+from employees e right join departments d on e.dept_id=d.dept_id where e.emp_id is null;
+
+SELECT AVG(Amount)
+FROM Transactions;
+
+SELECT *
+FROM Transactions
+WHERE Amount >
+(
+    SELECT AVG(Amount)
+    FROM Transactions
+);
+
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE Balance >
+(
+    SELECT AVG(Balance)
+    FROM Accounts
+)
+ORDER BY Balance DESC;
+
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE AccountID IN
+(
+    SELECT AccountID
+    FROM Transactions
+    WHERE TransactionType = 'Deposit'
+);
+
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE Balance =
+(
+    SELECT MAX(Balance)
+    FROM Accounts
+);
+
+
